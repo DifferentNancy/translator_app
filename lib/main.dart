@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'constants/app_theme.dart';
 import 'navigation/app_pages.dart';
 import 'navigation/app_routes.dart';
+import 'translations/app_translations.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,8 +21,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Translator App',
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      translations: AppTranslations(),
+      locale: const Locale('en', 'US'),
+      fallbackLocale: const Locale('en', 'US'),
       initialRoute: AppRoutes.splash,
       getPages: AppPages.routes,
       builder: (context, child) {
