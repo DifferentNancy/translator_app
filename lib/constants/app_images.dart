@@ -2,6 +2,8 @@
 class AppImages {
   static const String logo = 'assets/images/logo.png';
   static const String russiaMap = 'assets/images/russiaMap.png';
+  static const String usaMap = 'assets/images/usaMap.png';
+  static const String russiaMapl = 'assets/images/russiaMapl.png';
   static const String imgMap2 = 'assets/images/map2.png';
   static const String imgMap = 'assets/images/map.png';
   // Onboarding
@@ -38,7 +40,21 @@ class AppImages {
   static const String profileEdit = 'assets/images/edit2.png';
   // Word detail – meaning card PDF
   static const String pdfImg = 'assets/images/pdfImg.png';
+  // Upgrade to Premium – card decorative image
+  static const String upgradePremiumCard = 'assets/images/upgradePremimum.png';
   // Auth text field prefix icons (SVG)
   static const String emailSvg = 'assets/svg/email.svg';
   static const String lockSvg = 'assets/svg/lock.svg';
+  static const String showSvg = 'assets/svg/Show.svg';
+  static const String hideSvg = 'assets/svg/Hide.svg';
+  static const String deleteSvg = 'assets/svg/delete.svg';
+  // Home search, nav, profile menu (SVG)
+  static const String searchSvg = 'assets/svg/search.svg';
+  static const String timeSvg = 'assets/svg/time.svg';
+  static const String savedSvg = 'assets/svg/saved.svg';
+  static const String profileSvg = 'assets/svg/profile.svg';
+  static const String logoutSvg = 'assets/svg/logout.svg';
+  static const String privacySvg = 'assets/svg/privacy.svg';
+  static const String termsConditionSvg = 'assets/svg/termsCondition.svg';
+  static const String uploadSvg = 'assets/svg/upload.svg';
 }

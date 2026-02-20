@@ -9,7 +9,7 @@ class HomeEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.backgroundWhite,
         borderRadius: BorderRadius.circular(12),
@@ -43,8 +43,10 @@ class HomeEmptyState extends StatelessWidget {
               AppStrings.discoverMeanings.tr,
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyMedium.copyWith(
-                fontSize: 15,
-                color: AppColors.textDark,
+                fontSize: 16,
+                color: AppColors.textMuted,
+                letterSpacing: 0.3,
+                wordSpacing: 0.3,
               ),
             ),
           ),
@@ -54,7 +56,10 @@ class HomeEmptyState extends StatelessWidget {
               AppStrings.startTypingWord.tr,
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyMedium.copyWith(
+                fontSize: 16,
                 color: AppColors.textMuted,
+                letterSpacing: 0.3,
+                wordSpacing: 0.3,
               ),
             ),
           ),

@@ -20,53 +20,49 @@ class LanguageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardColor = selected
-        ? AppColors.cardSelected
+        ? Color(0xFF345D88).withValues(alpha: 0.2)
         : AppColors.backgroundWhite;
     final textColor = selected ? AppColors.textDark : AppColors.textMuted;
     final size = MediaQuery.sizeOf(context);
-    final flagHeight = (size.height * 0.12).clamp(70.0, 100.0);
-    final checkSize = (size.shortestSide * 0.07).clamp(24.0, 32.0);
+    final flagHeight = (size.height * 0.50).clamp(70.0, 100.0);
+    final checkSize = (size.shortestSide * 0.01).clamp(24.0, 32.0);
 
     return Material(
       color: cardColor,
       borderRadius: BorderRadius.circular(16),
-      elevation: selected ? 0 : 1,
-      shadowColor: Colors.black.withValues(alpha: 0.06),
+      elevation: 0,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            /// Card content: flag + language name
+            /// Card content: map image + language name
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    height: flagHeight,
-                    child: Center(
-                      child: Text(
-                        language.flag,
-                        style: TextStyle(
-                          fontSize: (flagHeight * 0.5).clamp(32.0, 48.0),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
                   Center(
-                    child: Text(
-                      language.name,
-                      style: AppTextStyles.labelSmall.copyWith(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.3,
-                        color: textColor,
-                      ),
-                    ),
+                    child: language.mapAsset != null
+                        ? Image.asset(
+                            language.mapAsset!,
+                            height: 200,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Text(
+                              language.flag,
+                              style: TextStyle(
+                                fontSize: (flagHeight * 0.5).clamp(32.0, 48.0),
+                              ),
+                            ),
+                          )
+                        : Text(
+                            "",
+                            style: TextStyle(
+                              fontSize: (flagHeight * 0.5).clamp(32.0, 48.0),
+                            ),
+                          ),
                   ),
                 ],
               ),
@@ -81,13 +77,13 @@ class LanguageCard extends StatelessWidget {
                   width: checkSize,
                   height: checkSize,
                   decoration: const BoxDecoration(
-                    color: AppColors.textDark,
+                    color: AppColors.premiumPlanLabel,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.check,
                     color: Colors.white,
-                    size: checkSize * 0.54,
+                    size: checkSize * 0.64,
                   ),
                 ),
               ),

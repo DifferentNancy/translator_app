@@ -40,7 +40,12 @@ class WordCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   word,
-                  style: AppTextStyles.titleMedium.copyWith(fontSize: 18),
+                  style: AppTextStyles.titleMedium.copyWith(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.3,
+                    wordSpacing: 0.3,
+                  ),
                 ),
               ),
               GestureDetector(
@@ -50,29 +55,30 @@ class WordCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          Container(
-            height: 2,
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(color: AppColors.dividerColor),
-          ),
-          const SizedBox(height: 20),
+          Divider(color: AppColors.borderLight),
+          const SizedBox(height: 6),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                AppStrings.tapToListen.tr,
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.premiumPlanLabel,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  AppStrings.tapToListen.tr,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.premiumPlanLabel,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.3,
+                    wordSpacing: 0.3,
+                  ),
                 ),
               ),
-
-              _ListenButton(word: word, onPressed: onListen),
+              Flexible(
+                child: _ListenButton(word: word, onPressed: onListen),
+              ),
             ],
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 20),
           GestureDetector(
             onTap: onViewPdf,
             child: Row(
@@ -81,15 +87,17 @@ class WordCard extends StatelessWidget {
                 Text(
                   AppStrings.viewMeaningPdf.tr,
                   style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.textMuted,
-                    fontSize: 13,
+                    color: AppColors.textMuted.withValues(alpha: 0.5),
+                    fontSize: 16,
+                    letterSpacing: 0.3,
+                    wordSpacing: 0.3,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: 20,
-                  color: AppColors.textMuted,
+                  color: AppColors.textMuted.withValues(alpha: 0.5),
                 ),
               ],
             ),
@@ -143,12 +151,27 @@ class _ListenButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.textDark,
           side: BorderSide(color: AppColors.borderLight),
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(word),
+            Flexible(
+              child: Text(
+                word,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                style: AppTextStyles.bodyMedium.copyWith(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
+                  wordSpacing: 0.3,
+                ),
+              ),
+            ),
             const SizedBox(width: 10),
             SizedBox(
               width: 20,

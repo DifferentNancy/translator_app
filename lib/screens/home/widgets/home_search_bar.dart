@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_colors.dart';
@@ -16,6 +17,7 @@ class HomeSearchBar extends StatelessWidget {
     return Obx(() {
       final hasText = controller.searchQuery.value.isNotEmpty;
       return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         decoration: BoxDecoration(
           color: AppColors.searchBarBackground,
           borderRadius: BorderRadius.circular(12),
@@ -26,19 +28,20 @@ class HomeSearchBar extends StatelessWidget {
           decoration: InputDecoration(
             hintText: AppStrings.searchHere.tr,
             hintStyle: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.textMuted,
+              color: AppColors.textMuted.withValues(alpha: 0.5),
+              fontSize: 18,
+              letterSpacing: 0.3,
+              wordSpacing: 0.3,
             ),
             prefixIcon: Padding(
               padding: const EdgeInsets.only(left: 14, right: 10),
-              child: Image.asset(
-                AppImages.searchBarSearchIcon,
+              child: SvgPicture.asset(
+                AppImages.searchSvg,
                 width: 22,
                 height: 22,
-                color: AppColors.textMuted,
-                errorBuilder: (_, __, ___) => Icon(
-                  Icons.search_rounded,
-                  size: 22,
-                  color: AppColors.textMuted,
+                colorFilter: ColorFilter.mode(
+                  AppColors.buttonDark,
+                  BlendMode.srcIn,
                 ),
               ),
             ),

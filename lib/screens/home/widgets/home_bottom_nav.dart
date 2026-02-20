@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:translator_app/constants/app_text_styles.dart';
 import '../../../constants/app_strings.dart';
@@ -6,7 +7,7 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_images.dart';
 import '../home_controller.dart';
 
-/// Bottom nav with optional asset icons (fallback to Material icons).
+/// Bottom nav with SVG or PNG icons (fallback to Material icons).
 class HomeBottomNav extends StatelessWidget {
   final HomeController controller;
 
@@ -14,6 +15,20 @@ class HomeBottomNav extends StatelessWidget {
 
   Widget _navIcon(String assetPath, IconData icon, bool isActive) {
     final color = isActive ? Colors.white : AppColors.textMuted;
+    final child = assetPath.endsWith('.svg')
+        ? SvgPicture.asset(
+            assetPath,
+            width: 24,
+            height: 24,
+            colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+          )
+        : Image.asset(
+            assetPath,
+            width: 22,
+            height: 22,
+            color: color,
+            errorBuilder: (_, __, ___) => Icon(icon, size: 22, color: color),
+          );
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -21,13 +36,7 @@ class HomeBottomNav extends StatelessWidget {
         color: isActive ? AppColors.premiumPlanLabel : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Image.asset(
-        assetPath,
-        width: 22,
-        height: 22,
-        color: color,
-        errorBuilder: (_, __, ___) => Icon(icon, size: 22, color: color),
-      ),
+      child: child,
     );
   }
 
@@ -52,21 +61,21 @@ class HomeBottomNav extends StatelessWidget {
           backgroundColor: AppColors.backgroundWhite,
           elevation: 0,
           selectedItemColor: AppColors.premiumPlanLabel,
-          unselectedItemColor: AppColors.premiumPlanLabel,
-          unselectedIconTheme: IconThemeData(color: AppColors.premiumPlanLabel),
+          unselectedItemColor: AppColors.buttonDark,
+          unselectedIconTheme: IconThemeData(color: AppColors.buttonDark),
           type: BottomNavigationBarType.fixed,
           iconSize: 26,
-          selectedFontSize: 12,
-          unselectedFontSize: 12,
+          selectedFontSize: 14,
+          unselectedFontSize: 14,
           selectedLabelStyle: AppTextStyles.bodyMedium.copyWith(
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
           items: [
             BottomNavigationBarItem(
-              icon: _navIcon(AppImages.navSearch, Icons.search_rounded, i == 0),
+              icon: _navIcon(AppImages.searchSvg, Icons.search_rounded, i == 0),
               activeIcon: _navIcon(
-                AppImages.navSearchActive,
+                AppImages.searchSvg,
                 Icons.search_rounded,
                 true,
               ),
@@ -74,12 +83,12 @@ class HomeBottomNav extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: _navIcon(
-                AppImages.navSaved,
+                AppImages.savedSvg,
                 Icons.favorite_border_rounded,
                 i == 1,
               ),
               activeIcon: _navIcon(
-                AppImages.navSavedActive,
+                AppImages.savedSvg,
                 Icons.favorite_rounded,
                 true,
               ),
@@ -87,12 +96,12 @@ class HomeBottomNav extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: _navIcon(
-                AppImages.navProfile,
+                AppImages.profileSvg,
                 Icons.person_outline_rounded,
                 i == 2,
               ),
               activeIcon: _navIcon(
-                AppImages.navProfileActive,
+                AppImages.profileSvg,
                 Icons.person_rounded,
                 true,
               ),

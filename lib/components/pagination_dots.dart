@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 
-/// Reusable pagination dots indicator for PageView, onboarding, etc.
+/// Pagination dots for onboarding (Figma): active = dark blue oval, inactive = light gray circles.
 class PaginationDots extends StatelessWidget {
   final int count;
   final int currentIndex;
   final Color? activeColor;
   final Color? inactiveColor;
-  final double size;
-  final double spacing;
 
   const PaginationDots({
     super.key,
@@ -16,9 +14,13 @@ class PaginationDots extends StatelessWidget {
     required this.currentIndex,
     this.activeColor,
     this.inactiveColor,
-    this.size = 8,
-    this.spacing = 8,
   });
+
+  /// Figma: active dot is oval (capsule), inactive are small circles.
+  static const double _inactiveSize = 10;
+  static const double _activeWidth = 36;
+  static const double _activeHeight = 11;
+  static const double _spacing = 10;
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +30,20 @@ class PaginationDots extends StatelessWidget {
       children: List.generate(count, (i) {
         final isActive = i == currentIndex;
         return Container(
-          margin: EdgeInsets.symmetric(horizontal: spacing / 2),
-          width: size,
-          height: size,
+          margin: EdgeInsets.only(
+            left: i == 0 ? 0 : _spacing / 2,
+            right: i == count - 1 ? 0 : _spacing / 2,
+          ),
+          width: isActive ? _activeWidth : _inactiveSize,
+          height: isActive ? _activeHeight : _inactiveSize,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            shape: isActive ? BoxShape.rectangle : BoxShape.circle,
+            borderRadius: isActive
+                ? BorderRadius.circular(_activeHeight / 2)
+                : null,
             color: isActive
-                ? (activeColor ?? AppColors.buttonDark)
-                : (inactiveColor ?? AppColors.borderLight),
+                ? (activeColor ?? AppColors.paginationDotActive)
+                : (inactiveColor ?? AppColors.paginationDotInactive),
           ),
         );
       }),

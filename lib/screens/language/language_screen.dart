@@ -46,7 +46,7 @@ class LanguageScreen extends GetView<LanguageController> {
                       child: Text(
                         AppStrings.selectLanguage.tr,
                         style: AppTextStyles.bodyMedium.copyWith(
-                          color: AppColors.textDark,
+                          color: AppColors.premiumPlanLabelText,
                           fontSize: 18,
                           wordSpacing: 0.1,
                           fontWeight: FontWeight.w400,
@@ -88,7 +88,7 @@ class LanguageScreen extends GetView<LanguageController> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
               child: SizedBox(
                 height: 60,
                 width: double.infinity,

@@ -30,17 +30,23 @@ class RegisterScreen extends GetView<RegisterController> {
                 style: AppTextStyles.displayLarge.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 32),
-              AuthTextField(
-                hint: AppStrings.username.tr,
-                prefixIconSvg: AppImages.lockSvg,
-                onChanged: controller.setUsername,
+              Obx(
+                () => AuthTextField(
+                  hint: AppStrings.username.tr,
+                  prefixIconSvg: AppImages.lockSvg,
+                  onChanged: controller.setUsername,
+                  errorText: controller.usernameError.value,
+                ),
               ),
               const SizedBox(height: 16),
-              AuthTextField(
-                hint: AppStrings.email.tr,
-                prefixIconSvg: AppImages.emailSvg,
-                keyboardType: TextInputType.emailAddress,
-                onChanged: controller.setEmail,
+              Obx(
+                () => AuthTextField(
+                  hint: AppStrings.email.tr,
+                  prefixIconSvg: AppImages.emailSvg,
+                  keyboardType: TextInputType.emailAddress,
+                  onChanged: controller.setEmail,
+                  errorText: controller.emailError.value,
+                ),
               ),
               const SizedBox(height: 16),
               Obx(
@@ -50,6 +56,7 @@ class RegisterScreen extends GetView<RegisterController> {
                   obscureText: controller.obscurePassword.value,
                   onToggleVisibility: controller.togglePasswordVisibility,
                   onChanged: controller.setPassword,
+                  errorText: controller.passwordError.value,
                 ),
               ),
               const SizedBox(height: 16),
@@ -61,16 +68,19 @@ class RegisterScreen extends GetView<RegisterController> {
                   onToggleVisibility:
                       controller.toggleConfirmPasswordVisibility,
                   onChanged: controller.setConfirmPassword,
+                  errorText: controller.confirmPasswordError.value,
                 ),
               ),
               const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                height: 60,
-                child: PrimaryButton(
-                  title: AppStrings.createAccount.tr,
-                  onPressed: controller.createAccount,
+              Center(
+                child: SizedBox(
+                  width: 320,
                   height: 60,
+                  child: PrimaryButton(
+                    title: AppStrings.createAccount.tr,
+                    onPressed: controller.createAccount,
+                    height: 60,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),

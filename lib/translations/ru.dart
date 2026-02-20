@@ -33,6 +33,13 @@ const Map<String, String> ru = {
   'otp_verification': 'Подтверждение OTP',
   'otp_sent_hint': 'Код отправлен на вашу почту. Введите его ниже.',
   'verify': 'Подтвердить',
+  // Auth validation
+  'email_required': 'Введите email',
+  'email_invalid': 'Введите корректный email',
+  'password_required': 'Введите пароль',
+  'password_min_length': 'Пароль должен быть не менее 6 символов',
+  'confirm_password_match': 'Пароли не совпадают',
+  'username_required': 'Введите имя пользователя',
   // Upgrade to Premium
   'upgrade_to_premium_title': 'Перейти на Премиум',
   'upgrade_to_premium_intro':
@@ -79,8 +86,14 @@ const Map<String, String> ru = {
   'submit': 'Отправить',
   'logout_confirm_message':
       'Вы уверены, что хотите выйти? Вы можете вернуться и войти в любое время.',
+  'logout_confirm_question': 'Вы уверены, что хотите выйти?',
+  'logout_confirm_description':
+      'Вы можете вернуться и войти в любое время и продолжить с того же места.',
   'delete_account_confirm_message':
       'Вы уверены, что хотите удалить аккаунт? Данные будут удалены безвозвратно.',
+  'delete_account_confirm_question': 'Вы уверены, что хотите удалить аккаунт?',
+  'delete_account_confirm_description':
+      'После подтверждения ваши данные будут удалены безвозвратно.',
   'or_label': 'ИЛИ',
   'delete_button': 'Удалить',
   // Word detail

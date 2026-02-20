@@ -35,10 +35,13 @@ class LoginScreen extends GetView<LoginController> {
                 ),
               ),
               const SizedBox(height: 32),
-              AuthTextField(
-                hint: AppStrings.email.tr,
-                prefixIconSvg: AppImages.emailSvg,
-                onChanged: controller.setEmail,
+              Obx(
+                () => AuthTextField(
+                  hint: AppStrings.email.tr,
+                  prefixIconSvg: AppImages.emailSvg,
+                  onChanged: controller.setEmail,
+                  errorText: controller.emailError.value,
+                ),
               ),
               const SizedBox(height: 16),
               Obx(
@@ -47,6 +50,8 @@ class LoginScreen extends GetView<LoginController> {
                   prefixIconSvg: AppImages.lockSvg,
                   obscureText: controller.obscurePassword.value,
                   onToggleVisibility: controller.togglePasswordVisibility,
+                  onChanged: controller.setPassword,
+                  errorText: controller.passwordError.value,
                 ),
               ),
               const SizedBox(height: 12),
@@ -66,13 +71,15 @@ class LoginScreen extends GetView<LoginController> {
                 ),
               ),
               const SizedBox(height: 32),
-              SizedBox(
-                width: 350,
-                height: 60,
-                child: PrimaryButton(
-                  title: AppStrings.login.tr,
-                  onPressed: controller.login,
-                  height: 70,
+              Center(
+                child: SizedBox(
+                  width: 320,
+                  height: 60,
+                  child: PrimaryButton(
+                    title: AppStrings.login.tr,
+                    onPressed: controller.login,
+                    height: 60,
+                  ),
                 ),
               ),
               const SizedBox(height: 34),
@@ -82,7 +89,7 @@ class LoginScreen extends GetView<LoginController> {
                   child: Text(
                     AppStrings.createAccount.tr,
                     style: AppTextStyles.labelLarge.copyWith(
-                      color: AppColors.premiumPlanLabel,
+                      color: AppColors.paginationDotActive,
                       fontSize: 25,
                       fontWeight: FontWeight.w500,
                       wordSpacing: 0.3,

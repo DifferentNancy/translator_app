@@ -20,27 +20,22 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height ?? 66,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor ?? AppColors.buttonDark,
-          foregroundColor: foregroundColor ?? Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        child: Text(
-          title,
-          style: AppTextStyles.labelLarge.copyWith(
-            color: foregroundColor ?? Colors.white,
-            fontSize: 19,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.3,
-            wordSpacing: 0.3,
-          ),
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: backgroundColor ?? AppColors.buttonDark,
+        foregroundColor: foregroundColor ?? Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      child: Text(
+        title,
+        style: AppTextStyles.labelLarge.copyWith(
+          color: foregroundColor ?? Colors.white,
+          fontSize: 19,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.3,
+          wordSpacing: 0.3,
         ),
       ),
     );

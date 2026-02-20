@@ -4,8 +4,8 @@ import 'app_images.dart';
 class AppLanguages {
   /// Languages for the language selection screen (English, Russian).
   static const List<LanguageItem> selectionOptions = [
-    LanguageItem(code: 'en', name: 'English', flag: '🇺🇸', mapAsset: AppImages.imgMap2),
-    LanguageItem(code: 'ru', name: 'Russian', flag: '🇷🇺', mapAsset: AppImages.imgMap),
+    LanguageItem(code: 'en', name: 'English', flag: '🇺🇸', mapAsset: AppImages.usaMap),
+    LanguageItem(code: 'ru', name: 'Russian', flag: '🇷🇺', mapAsset: AppImages.russiaMapl),
   ];
 
   static const List<LanguageItem> all = [

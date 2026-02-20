@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_text_styles.dart';
 
@@ -12,6 +13,7 @@ class AppDialog extends StatelessWidget {
   final VoidCallback? onPrimary;
 
   const AppDialog({
+    super.key,
     required this.content,
     required this.cancelText,
     required this.primaryText,
@@ -27,6 +29,7 @@ class AppDialog extends StatelessWidget {
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 8),
           constraints: const BoxConstraints(maxWidth: 400),
           decoration: BoxDecoration(
             color: AppColors.backgroundWhite,
@@ -83,49 +86,87 @@ class AppDialog extends StatelessWidget {
   }
 }
 
-/// Confirm dialog with icon + title + message (for Logout, Delete Account).
+/// Confirm dialog (Figma): icon + title on one row; question (subtitle); description (body).
 class AppConfirmDialog extends StatelessWidget {
   final IconData icon;
+  final String? iconSvg;
   final String title;
-  final String message;
+  final String question;
+  final String description;
   final String cancelText;
   final String primaryText;
   final VoidCallback? onPrimary;
 
   const AppConfirmDialog({
+    super.key,
     required this.icon,
+    this.iconSvg,
     required this.title,
-    required this.message,
+    required this.question,
+    required this.description,
     required this.primaryText,
     this.cancelText = 'Cancel',
     this.onPrimary,
   });
 
+  static Widget _buildSvgIcon(String path) {
+    return SvgPicture.asset(
+      path,
+      width: 28,
+      height: 28,
+      colorFilter: const ColorFilter.mode(
+        AppColors.textDark,
+        BlendMode.srcIn,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppDialog(
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
+      content: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(icon, size: 28, color: AppColors.textDark),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: AppColors.borderLight,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: iconSvg != null
+                ? _buildSvgIcon(iconSvg!)
+                : Icon(icon, size: 28, color: AppColors.textDark),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
                   title,
                   style: AppTextStyles.titleMedium.copyWith(fontSize: 20),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            message,
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.textDark,
-              height: 1.4,
+                const SizedBox(height: 12),
+                Text(
+                  question,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textDark,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  description,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textDark,
+                    height: 1.4,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -155,12 +196,25 @@ class _DialogButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isPrimary ? AppColors.buttonDark : AppColors.borderLight,
+          backgroundColor: isPrimary
+              ? AppColors.buttonDark
+              : AppColors.borderLight,
           foregroundColor: isPrimary ? Colors.white : AppColors.textDark,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           elevation: 0,
         ),
-        child: Text(label),
+        child: Text(
+          label,
+          style: AppTextStyles.bodyMedium.copyWith(
+            fontSize: 18,
+            letterSpacing: 0.3,
+            wordSpacing: 0.3,
+            color: isPrimary ? Colors.white : AppColors.textDark,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ),
     );
   }

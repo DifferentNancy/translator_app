@@ -34,6 +34,13 @@ const Map<String, String> enUs = {
   'otp_sent_hint':
       'OTP has been sent to your email. Enter the code below to continue.',
   'verify': 'Verify',
+  // Auth validation
+  'email_required': 'Email is required',
+  'email_invalid': 'Please enter a valid email address',
+  'password_required': 'Password is required',
+  'password_min_length': 'Password must be at least 6 characters',
+  'confirm_password_match': 'Passwords do not match',
+  'username_required': 'Username is required',
   // Upgrade to Premium
   'upgrade_to_premium_title': 'Upgrade To Premium',
   'upgrade_to_premium_intro':
@@ -79,9 +86,15 @@ const Map<String, String> enUs = {
   'cancel': 'Cancel',
   'submit': 'Submit',
   'logout_confirm_message':
-      'Are you sure you want to Logout? You can return and log in anytime to continue exactly where you left off.',
+      'Are you sure you want to Logout? \n You can return and log in anytime to continue exactly where you left off.',
+  'logout_confirm_question': 'Are you sure you want to Logout?',
+  'logout_confirm_description':
+      'You can return and log in anytime to continue exactly where you left off.',
   'delete_account_confirm_message':
-      'Are you sure you want to delete your account? Once you continue, your data will be permanently erased. This cannot be undone.',
+      'Are you sure you want to delete your account? \nOnce you continue, your data will be permanently erased. This cannot be undone.',
+  'delete_account_confirm_question': 'Are you sure you want to delete your account?',
+  'delete_account_confirm_description':
+      'Once you continue, your data will be permanently erased. This cannot be undone.',
   'or_label': 'OR',
   'delete_button': 'Delete',
   // Word detail

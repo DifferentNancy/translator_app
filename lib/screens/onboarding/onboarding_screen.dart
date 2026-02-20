@@ -17,51 +17,62 @@ class OnboardingScreen extends GetView<OnboardingController> {
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView(
-                  controller: controller.pageController,
-                  onPageChanged: controller.onPageChanged,
-                  physics: const ClampingScrollPhysics(),
-                  children: OnboardingModel.pages
-                      .map((page) => OnboardingPageContent(page: page))
-                      .toList(),
-                ),
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: PageView(
+                      controller: controller.pageController,
+                      onPageChanged: controller.onPageChanged,
+                      physics: const ClampingScrollPhysics(),
+                      children: OnboardingModel.pages
+                          .map((page) => OnboardingPageContent(page: page))
+                          .toList(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Obx(
+                    () => PaginationDots(
+                      count: OnboardingModel.pages.length,
+                      currentIndex: controller.currentPage.value,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  SizedBox(height: 60),
+                ],
               ),
-              const SizedBox(height: 24),
-              Obx(
-                () => PaginationDots(
-                  count: OnboardingModel.pages.length,
-                  currentIndex: controller.currentPage.value,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Obx(
-                () => SizedBox(
-                  width: 350,
-                  height: 60,
-                  child: PrimaryButton(
-                    title:
-                        controller.currentPage.value ==
-                            OnboardingModel.pages.length - 1
-                        ? AppStrings.onboardingDone.tr
-                        : AppStrings.onboardingNext.tr,
-                    onPressed: controller.nextPage,
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 1,
+              child: Center(
+                child: Obx(
+                  () => SizedBox(
+                    width: 320,
                     height: 60,
-                    backgroundColor:
-                        controller.currentPage.value ==
-                            OnboardingModel.pages.length - 1
-                        ? AppColors.positiveGreen
-                        : AppColors.buttonDark,
+                    child: PrimaryButton(
+                      title:
+                          controller.currentPage.value ==
+                              OnboardingModel.pages.length - 1
+                          ? AppStrings.onboardingDone.tr
+                          : AppStrings.onboardingNext.tr,
+                      onPressed: controller.nextPage,
+                      height: 60,
+                      backgroundColor:
+                          controller.currentPage.value ==
+                              OnboardingModel.pages.length - 1
+                          ? AppColors.positiveGreen
+                          : AppColors.buttonDark,
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 32),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

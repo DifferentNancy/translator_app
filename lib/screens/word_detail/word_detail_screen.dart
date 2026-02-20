@@ -46,31 +46,30 @@ class WordDetailScreen extends GetView<WordDetailController> {
                 Text(
                   AppStrings.pdfView.tr,
                   style: AppTextStyles.labelLarge.copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 10),
+
+          const SizedBox(height: 5),
           Expanded(child: MeaningCard(controller: controller)),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: WordDetailBottomButton(
-                    label: AppStrings.previous.tr,
-                    onPressed: controller.onPrevious,
-                  ),
+                WordDetailBottomButton(
+                  label: AppStrings.previous.tr,
+                  onPressed: controller.onPrevious,
                 ),
+
                 const SizedBox(width: 12),
-                Expanded(
-                  child: WordDetailBottomButton(
-                    label: AppStrings.next.tr,
-                    onPressed: controller.onNext,
-                  ),
+                WordDetailBottomButton(
+                  label: AppStrings.next.tr,
+                  onPressed: controller.onNext,
                 ),
               ],
             ),

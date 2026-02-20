@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../constants/app_strings.dart';
 import '../../../constants/app_colors.dart';
@@ -28,11 +29,13 @@ class ProfileTabContent extends StatelessWidget {
               ),
               _ProfileRow(
                 icon: Icons.description_outlined,
+                iconSvg: AppImages.termsConditionSvg,
                 label: AppStrings.termsAndConditions,
                 onTap: () {},
               ),
               _ProfileRow(
                 icon: Icons.shield_outlined,
+                iconSvg: AppImages.privacySvg,
                 label: AppStrings.privacyPolicy,
                 onTap: () {},
               ),
@@ -43,11 +46,13 @@ class ProfileTabContent extends StatelessWidget {
             children: [
               _ProfileRow(
                 icon: Icons.logout_rounded,
+                iconSvg: AppImages.logoutSvg,
                 label: AppStrings.logout,
                 onTap: () => AppDialogs.showLogoutConfirm(),
               ),
               _ProfileRow(
                 icon: Icons.delete_outline_rounded,
+                iconSvg: AppImages.deleteSvg,
                 label: AppStrings.deleteAccount,
                 onTap: () => AppDialogs.showDeleteAccountConfirm(),
               ),
@@ -127,6 +132,7 @@ class _UserCard extends StatelessWidget {
                 SizedBox(
                   height: 36,
                   child: ElevatedButton.icon(
+                    iconAlignment: IconAlignment.start,
                     onPressed: () {},
                     icon: Image.asset(
                       AppImages.profileEdit,
@@ -180,6 +186,7 @@ class _SubmitWordButton extends StatelessWidget {
     return SizedBox(
       height: 60,
       child: ElevatedButton.icon(
+        iconAlignment: IconAlignment.end,
         onPressed: onTap,
 
         label: Text(
@@ -249,24 +256,34 @@ class _ProfileMenuCardWithDividers extends StatelessWidget {
 
 class _ProfileRow extends StatelessWidget {
   final IconData icon;
+  final String? iconSvg;
   final String label;
   final VoidCallback onTap;
 
   const _ProfileRow({
     required this.icon,
+    this.iconSvg,
     required this.label,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final leading = iconSvg != null
+        ? SvgPicture.asset(
+            iconSvg!,
+            width: 22,
+            height: 22,
+            colorFilter: ColorFilter.mode(AppColors.textMuted, BlendMode.srcIn),
+          )
+        : Icon(icon, size: 22, color: AppColors.textMuted);
     return InkWell(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            Icon(icon, size: 22, color: AppColors.textMuted),
+            leading,
             const SizedBox(width: 12),
             Expanded(
               child: Text(

@@ -12,7 +12,7 @@ class AuthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final logoSize = (width * 0.26).clamp(80.0, 180.0);
+    final logoSize = (width * 0.30).clamp(80.0, 180.0);
     return Column(
       children: [
         Container(
@@ -23,9 +23,9 @@ class AuthHeader extends StatelessWidget {
           ),
           child: Image.asset(
             AppImages.logo,
-            width: logoSize,
-            height: logoSize,
-            fit: BoxFit.cover,
+            width: 144,
+            height: 144,
+            fit: BoxFit.contain,
             errorBuilder: (_, __, ___) => Text(
               'A⟷Я',
               style: TextStyle(
@@ -37,14 +37,18 @@ class AuthHeader extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 0),
+
         Text(
           AppStrings.appName.tr,
           textAlign: TextAlign.center,
           style: AppTextStyles.displayLarge.copyWith(
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: FontWeight.w500,
             color: AppColors.textDark,
+            letterSpacing: 0.3,
+            wordSpacing: 0.3,
+
+            fontFamily: AppTextStyles.fontFamily,
           ),
         ),
       ],

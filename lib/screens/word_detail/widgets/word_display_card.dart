@@ -82,11 +82,21 @@ class WordDisplayCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: controller.onListen,
                   style: OutlinedButton.styleFrom(
+                    textStyle: AppTextStyles.bodyMedium.copyWith(
+                      fontSize: 18,
+                      letterSpacing: 0.3,
+                      wordSpacing: 0.3,
+                      color: AppColors.textDark,
+                      fontWeight: FontWeight.w600,
+                    ),
                     foregroundColor: AppColors.textDark,
                     side: BorderSide(color: AppColors.borderLight),
                     padding: const EdgeInsets.symmetric(
-                      vertical: 12,
+                      vertical: 8,
                       horizontal: 16,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: Row(

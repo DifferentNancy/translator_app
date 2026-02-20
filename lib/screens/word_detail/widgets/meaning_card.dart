@@ -14,7 +14,7 @@ class MeaningCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.backgroundWhite,
         borderRadius: BorderRadius.circular(16),
@@ -27,89 +27,79 @@ class MeaningCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
         children: [
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(14),
-                bottomLeft: Radius.circular(14),
-              ),
+          SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 56),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      size: 24,
+                      color: AppColors.primaryBlue,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      AppStrings.meaning.tr,
+                      style: AppTextStyles.labelLarge.copyWith(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  controller.synonymsText,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textDark,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  controller.meaningText,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textDark,
+                    fontSize: 16,
+                    height: 1.6,
+                  ),
+                ),
+              ],
             ),
           ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.info_outline_rounded,
-                        size: 24,
-                        color: AppColors.primaryBlue,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        AppStrings.meaning.tr,
-                        style: AppTextStyles.labelLarge.copyWith(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    controller.synonymsText,
-                    style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.textDark,
-                      fontSize: 16,
+          Positioned(
+            bottom: 16,
+            right: 16,
+            child: GestureDetector(
+              onTap: controller.onViewPdf,
+              child: Image.asset(
+                AppImages.pdfImg,
+                height: 40,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.picture_as_pdf_rounded,
+                      size: 22,
+                      color: Colors.red.shade700,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    controller.meaningText,
-                    style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.textDark,
-                      fontSize: 16,
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: GestureDetector(
-                      onTap: controller.onViewPdf,
-                      child: Image.asset(
-                        AppImages.pdfImg,
-                        height: 40,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.picture_as_pdf_rounded,
-                              size: 22,
-                              color: Colors.red.shade700,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              'PDF',
-                              style: AppTextStyles.bodyMedium.copyWith(
-                                color: AppColors.textMuted,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
-                        ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'PDF',
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.textMuted,
+                        fontSize: 14,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

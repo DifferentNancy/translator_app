@@ -21,7 +21,10 @@ class AppColors {
   static const Color buttonDark = Color(0xFF1F2937);
 
   /// Figma: plan label (Monthly/Yearly) on premium cards.
-  static const Color premiumPlanLabel = Color(0xFF345D88);
+  static const Color premiumPlanLabel = Color(0xFF1E2A38);
+  static const Color premiumPlanLabelText = Color(0xFF4F4F4F);
   static const Color searchBarBackground = Color(0xFFEDEEF0);
   static const Color dividerColor = Color(0xFFE5E7EB);
+  static const Color paginationDotActive = Color(0xFF345D88);
+  static const Color paginationDotInactive = Color(0xFFE5E7EB);
 }

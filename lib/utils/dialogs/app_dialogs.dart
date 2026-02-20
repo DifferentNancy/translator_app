@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../constants/app_strings.dart';
+import '../../constants/app_images.dart';
 import 'app_dialog.dart';
 import 'submit_word_dialog.dart';
 
@@ -16,13 +17,14 @@ class AppDialogs {
     );
   }
 
-  /// Logout confirmation dialog.
+  /// Logout confirmation dialog (Figma: icon+title row, question, description).
   static void showLogoutConfirm({VoidCallback? onLogout}) {
     Get.dialog(
       AppConfirmDialog(
         icon: Icons.logout_rounded,
         title: AppStrings.logout.tr,
-        message: AppStrings.logoutConfirmMessage.tr,
+        question: AppStrings.logoutConfirmQuestion.tr,
+        description: AppStrings.logoutConfirmDescription.tr,
         cancelText: AppStrings.cancel.tr,
         primaryText: AppStrings.logout.tr,
         onPrimary: onLogout,
@@ -31,13 +33,15 @@ class AppDialogs {
     );
   }
 
-  /// Delete account confirmation dialog.
+  /// Delete account confirmation dialog (Figma: icon+title row, question, description).
   static void showDeleteAccountConfirm({VoidCallback? onDelete}) {
     Get.dialog(
       AppConfirmDialog(
         icon: Icons.delete_outline_rounded,
+        iconSvg: AppImages.deleteSvg,
         title: AppStrings.deleteAccount.tr,
-        message: AppStrings.deleteAccountConfirmMessage.tr,
+        question: AppStrings.deleteAccountConfirmQuestion.tr,
+        description: AppStrings.deleteAccountConfirmDescription.tr,
         cancelText: AppStrings.cancel.tr,
         primaryText: AppStrings.deleteButton.tr,
         onPrimary: onDelete,

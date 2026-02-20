@@ -41,6 +41,13 @@ class AppStrings {
   static const String otpVerification = 'otp_verification';
   static const String otpSentHint = 'otp_sent_hint';
   static const String verify = 'verify';
+  // Auth validation
+  static const String emailRequired = 'email_required';
+  static const String emailInvalid = 'email_invalid';
+  static const String passwordRequired = 'password_required';
+  static const String passwordMinLength = 'password_min_length';
+  static const String confirmPasswordMatch = 'confirm_password_match';
+  static const String usernameRequired = 'username_required';
 
   // Upgrade to Premium
   static const String upgradeToPremiumTitle = 'upgrade_to_premium_title';
@@ -86,7 +93,11 @@ class AppStrings {
   static const String cancel = 'cancel';
   static const String submit = 'submit';
   static const String logoutConfirmMessage = 'logout_confirm_message';
+  static const String logoutConfirmQuestion = 'logout_confirm_question';
+  static const String logoutConfirmDescription = 'logout_confirm_description';
   static const String deleteAccountConfirmMessage = 'delete_account_confirm_message';
+  static const String deleteAccountConfirmQuestion = 'delete_account_confirm_question';
+  static const String deleteAccountConfirmDescription = 'delete_account_confirm_description';
   static const String orLabel = 'or_label';
   static const String deleteButton = 'delete_button';
   // Word detail

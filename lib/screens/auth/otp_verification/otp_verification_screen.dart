@@ -39,44 +39,57 @@ class OtpVerificationScreen extends GetView<OtpVerificationController> {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24),
-              Text(
-                AppStrings.otpSentHint.tr,
-                style: AppTextStyles.bodyMedium.copyWith(
-                  fontSize: 18,
-                  height: 1.53,
-                  letterSpacing: 0.3,
-                  wordSpacing: 0.3,
-                  color: _figmaHint,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.width > 360 ? 24 : 16,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SizedBox(height: 24),
+                    Text(
+                      AppStrings.otpSentHint.tr,
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        fontSize: 18,
+                        height: 1.53,
+                        letterSpacing: 0.3,
+                        wordSpacing: 0.3,
+                        color: _figmaHint,
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    Obx(
+                      () => _OtpInput(
+                        otp: controller.otp.value,
+                        onChanged: controller.setOtp,
+                        maxWidth: constraints.maxWidth -
+                            (MediaQuery.of(context).size.width > 360 ? 48 : 32),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    SizedBox(
+                      height: 60,
+                      child: PrimaryButton(
+                        title: AppStrings.verify.tr,
+                        onPressed: controller.verify,
+                        height: 60,
+                        backgroundColor: _figmaDark,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 40),
+                  ],
                 ),
               ),
-              const SizedBox(height: 32),
-              Obx(
-                () => _OtpInput(
-                  otp: controller.otp.value,
-                  onChanged: controller.setOtp,
-                ),
-              ),
-              const SizedBox(height: 32),
-              SizedBox(
-                width: 350,
-                height: 60,
-                child: PrimaryButton(
-                  title: AppStrings.verify.tr,
-                  onPressed: controller.verify,
-                  height: 60,
-                  backgroundColor: _figmaDark,
-                  foregroundColor: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 40),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -86,8 +99,13 @@ class OtpVerificationScreen extends GetView<OtpVerificationController> {
 class _OtpInput extends StatefulWidget {
   final String otp;
   final ValueChanged<String> onChanged;
+  final double maxWidth;
 
-  const _OtpInput({required this.otp, required this.onChanged});
+  const _OtpInput({
+    required this.otp,
+    required this.onChanged,
+    required this.maxWidth,
+  });
 
   @override
   State<_OtpInput> createState() => _OtpInputState();
@@ -167,46 +185,55 @@ class _OtpInputState extends State<_OtpInput> {
     widget.onChanged(s);
   }
 
-  /// Figma: 6 boxes 54x54, 12px radius, 13px gap between.
+  /// Figma: 6 boxes 54x54, 12px radius, 13px gap; on small screens scale down to fit.
   @override
   Widget build(BuildContext context) {
+    const gap = 13.0;
+    const minBox = 40.0;
+    const maxBox = 54.0;
+    final available = widget.maxWidth;
+    final boxSize = ((available - 5 * gap) / 6).clamp(minBox, maxBox);
+    final actualGap = available > 0 ? (available - 6 * boxSize) / 5 : gap;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         for (var i = 0; i < 6; i++) ...[
-          if (i > 0) const SizedBox(width: 13),
-          _buildBox(i),
+          if (i > 0) SizedBox(width: actualGap.clamp(4.0, gap)),
+          _buildBox(i, boxSize),
         ],
       ],
     );
   }
 
-  Widget _buildBox(int index) {
+  Widget _buildBox(int index, double size) {
     return SizedBox(
-      width: 54,
-      height: 54,
+      width: size,
+      height: size,
       child: TextField(
         controller: _controllers[index],
         focusNode: _focusNodes[index],
         keyboardType: TextInputType.number,
         maxLength: 1,
         textAlign: TextAlign.center,
-        style: AppTextStyles.titleMedium.copyWith(fontSize: 22),
+        style: AppTextStyles.titleMedium.copyWith(
+          fontSize: (size * 0.4).clamp(16.0, 22.0),
+        ),
         decoration: InputDecoration(
           counterText: '',
           contentPadding: EdgeInsets.zero,
           filled: true,
           fillColor: AppColors.backgroundWhite,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular((size * 0.22).clamp(8.0, 12.0)),
             borderSide: const BorderSide(color: AppColors.borderLight),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular((size * 0.22).clamp(8.0, 12.0)),
             borderSide: const BorderSide(color: AppColors.borderLight),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular((size * 0.22).clamp(8.0, 12.0)),
             borderSide: const BorderSide(
               color: AppColors.primaryBlue,
               width: 2,

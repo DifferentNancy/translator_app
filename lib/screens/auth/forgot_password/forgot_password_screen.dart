@@ -20,7 +20,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
         backgroundColor: AppColors.backgroundGrey,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(Icons.arrow_back_ios_rounded, size: 24),
           onPressed: () => Get.back(),
         ),
       ),
@@ -44,7 +44,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
               Text(
                 AppStrings.forgotPasswordHint.tr,
                 style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.textDark,
+                  color: AppColors.premiumPlanLabelText,
                   wordSpacing: 0.1,
                   letterSpacing: 0.2,
                   fontSize: 16,
@@ -52,20 +52,25 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                 ),
               ),
               const SizedBox(height: 32),
-              AuthTextField(
-                hint: AppStrings.email.tr,
-                prefixIconSvg: AppImages.emailSvg,
-                keyboardType: TextInputType.emailAddress,
-                onChanged: controller.setEmail,
+              Obx(
+                () => AuthTextField(
+                  hint: AppStrings.email.tr,
+                  prefixIconSvg: AppImages.emailSvg,
+                  keyboardType: TextInputType.emailAddress,
+                  onChanged: controller.setEmail,
+                  errorText: controller.emailError.value,
+                ),
               ),
               const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                height: 60,
-                child: PrimaryButton(
-                  title: AppStrings.send.tr,
-                  onPressed: controller.send,
+              Center(
+                child: SizedBox(
+                  width: 320,
                   height: 60,
+                  child: PrimaryButton(
+                    title: AppStrings.send.tr,
+                    onPressed: controller.send,
+                    height: 60,
+                  ),
                 ),
               ),
               const SizedBox(height: 40),
